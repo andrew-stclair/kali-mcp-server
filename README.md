@@ -212,7 +212,7 @@ python main.py
 - `fastapi` - Web framework
 - `uvicorn` - ASGI server
 - `python-multipart` - Form data handling
-- `mcp>=1.15.0` - Model Context Protocol implementation
+- `mcp>=1.15.0,<2` - Model Context Protocol implementation
 
 ### Testing
 
