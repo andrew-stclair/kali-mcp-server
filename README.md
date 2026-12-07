@@ -148,7 +148,6 @@ docker run -p 8080:8080 \
 - **Port**: `8080`
 - **Endpoints**:
   - MCP Protocol: `http://localhost:8080/mcp`
-  - Server-Sent Events: `http://localhost:8080/sse`
   - Status Check: `http://localhost:8080/`
 
 ### Client Configuration
@@ -212,7 +211,7 @@ python main.py
 - `fastapi` - Web framework
 - `uvicorn` - ASGI server
 - `python-multipart` - Form data handling
-- `mcp>=1.15.0,<2` - Model Context Protocol implementation
+- `fastmcp>=4.2.7,<5` - FastMCP server framework
 
 ### Testing
 

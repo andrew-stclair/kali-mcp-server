@@ -11,9 +11,11 @@ class TestMCPServerIntegration:
         """Test that MCP server initializes correctly."""
         assert mcp.name == "kali-mcp-pentest-server"
         assert "penetration testing" in mcp.instructions.lower()
-        # Test that the server has the necessary attributes
-        assert hasattr(mcp, 'streamable_http_app')
-        assert hasattr(mcp, 'sse_app')
+        assert callable(mcp.http_app)
+        streamable_http_app = mcp.http_app(transport="streamable-http")
+        sse_app = mcp.http_app(transport="sse")
+        assert any(route.path == "/mcp" for route in streamable_http_app.routes)
+        assert any(route.path == "/sse" for route in sse_app.routes)
     
     def test_mcp_tools_registration(self):
         """Test that all MCP tools are properly registered."""
@@ -107,9 +109,7 @@ class TestSecurityFeatures:
     
     def test_mcp_server_attributes(self):
         """Test that the MCP server has expected attributes for security."""
-        # Test that server has necessary apps
-        assert hasattr(mcp, 'streamable_http_app')
-        assert hasattr(mcp, 'sse_app')
+        assert callable(mcp.http_app)
         
         # Test that the server configuration is secure
         assert mcp.name == "kali-mcp-pentest-server"

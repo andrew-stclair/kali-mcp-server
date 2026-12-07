@@ -1,14 +1,12 @@
 import os
 import subprocess
 import ipaddress
-from mcp.server.fastmcp import FastMCP
+from fastmcp import FastMCP
 
 # Initialize MCP Server
 mcp = FastMCP(
     name="kali-mcp-pentest-server",
     instructions="A penetration testing MCP server providing access to common security tools like nmap, nikto, sqlmap, wpscan, dirb, gobuster, searchsploit, sherlock, whatweb, ping, traceroute, dns lookup, geolocation lookup, hping3, arping, photon, and lynx for web content analysis.",
-    host="0.0.0.0",
-    port=8080
 )
 
 # Environment config
@@ -710,5 +708,4 @@ async def root(request):
 
 if __name__ == "__main__":
     # Run with streamable-http transport for web-based clients like N8N
-    # This provides both SSE and HTTP endpoints for maximum compatibility
-    mcp.run(transport="streamable-http")
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=8080)
