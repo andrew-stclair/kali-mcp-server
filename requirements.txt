@@ -1,4 +1,4 @@
 fastapi
 uvicorn
 python-multipart
-fastmcp>=4.2.7,<5
+fastmcp>=4.2.8,<5
